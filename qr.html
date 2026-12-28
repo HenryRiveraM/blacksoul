@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QR para las mesas · BlackSoul</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="assets/vendor/qrcode.js" defer></script>
+  <script src="qr.js" defer></script>
+  <style>
+    body { margin:0; padding: 5vh 5vw; }
+    main { max-width: 520px; padding: 30px; margin:auto; position:relative; text-align:center }
+    h1 { font-size: 2rem; margin: 10px -10% 20px }
+    label { font-size: .92rem }
+    input { background:#fff; color:#111; border: 0; font:inherit; padding:12px; margin: 20px 0; width: 100% }
+    button { padding:0 18px; background:var(--cream); color:black; margin: 6px }
+    #error { margin: 15px 0; color: #ffd9b9 }
+    canvas { max-width: 100%; height:auto; width: 300px; display:block; margin:20px auto }
+    [hidden] { display:none }
+    @media print { body::before,body::after,form,a,button,#error {display:none} main.paper {box-shadow:none;color:#000;background:white} }
+  </style>
+</head>
+<body>
+<main class="paper">
+  <h1 class="display">BlackSoul. · Menú</h1>
+  <form>
+    <label>Cuando publiques la carta, pega su dirección completa para generar el QR de las mesas.
+      <input type="url" required placeholder="https://…" autocomplete="off" maxlength="500">
+    </label>
+    <button>Crear QR</button>
+  </form>
+  <p id="error" role="alert"></p>
+  <section hidden>
+    <canvas aria-label="Código QR del menú"></canvas>
+    <p>Escanea para abrir la carta</p>
+    <button id="save">Descargar PNG</button>
+    <button id="print">Imprimir</button>
+  </section>
+  <a href="index.html">← Volver a BlackSoul</a>
+</main>
+</body>
+</html>

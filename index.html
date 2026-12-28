@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#20140f">
+  <meta name="description" content="Carta de BlackSoul Café Brewing Lab. Cafés de especialidad, métodos de filtrado, matcha, jugos y pastelería.">
+  <title>BlackSoul. — Café Brewing Lab</title>
+  <link rel="icon" href="assets/chemex.svg">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="cafe.css">
+  <script defer src="menu.js"></script>
+  <script defer src="productos.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="cafe.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h20m-7-7 7 7-7 7"/></symbol>
+    <symbol id="turn" viewBox="0 0 24 24"><path d="M3 5v6h6M3.5 11A9 9 0 1 1 6 18"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.3" cy="10.3" r="7.1"/><path d="m15.4 15.4 6 6"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.3 2.3m11.4 11.4L20 20M4 20l2.3-2.3M17.7 6.3 20 4"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M21 14a9.5 9.5 0 0 1-11-11 9.5 9.5 0 1 0 11 11Z"/></symbol>
+    <symbol id="cup" viewBox="0 0 24 24"><path d="M3 9h14v6q0 5-5 5H8q-5 0-5-5zm14 1h2a3 3 0 0 1 0 6h-2M6 5V2m4 3V2m4 3V2"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="ig" viewBox="0 0 24 24">
+      <rect x="2.5" y="2.5" width="19" height="19" rx="5.3"/>
+      <circle cx="12" cy="12" r="4.55"/>
+      <circle cx="17.8" cy="6.3" r="1.25" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="tt" viewBox="0 0 24 24">
+      <path stroke="none" fill="currentColor" d="M13.04 2h3.46a5.79 5.79 0 0 0 5.41 5.4v3.5a9.4 9.4 0 0 1-5.4-1.78v6.41a6.68 6.68 0 1 1-7.92-6.56v3.57a3.2 3.2 0 1 0 4.45 2.99z"/>
+    </symbol>
+  </svg>
+  <header>
+    <button class="brand" aria-label="BlackSoul, ir a la portada"><img src="assets/chemex.svg" alt="">BlackSoul.</button>
+    <nav class="home-nav" aria-label="Principal">
+      <button class="nav-menu">Menú</button>
+      <button class="about"><span>Nuestro café</span></button>
+      <button class="visit" aria-label="Visítanos"><svg aria-hidden="true"><use href="#pin"/></svg><span>Visítanos</span></button>
+      <button class="find" aria-label="Buscar en la carta"><svg><use href="#search"/></svg></button>
+      <div class="social">
+        <a href="https://www.instagram.com/blacksoulcafeteria/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de BlackSoul"><svg><use href="#ig"/></svg></a>
+        <a href="https://www.tiktok.com/@blacksoulcafe" target="_blank" rel="noopener noreferrer" aria-label="TikTok de BlackSoul"><svg><use href="#tt"/></svg></a>
+      </div>
+    </nav>
+    <nav class="reader-nav" aria-label="Controles de la carta" hidden>
+      <button class="find" aria-label="Buscar en la carta"><svg><use href="#search"/></svg></button>
+      <button class="quiz" aria-label="Encuentra tu café"><svg><use href="#cup"/></svg><span>Tu café ideal</span></button>
+      <button class="flip"><svg><use href="#turn"/></svg><span>Métodos y jugos</span></button>
+      <button class="close"><svg><use href="#cross"/></svg>Cerrar menú</button>
+    </nav>
+  </header>
+
+  <main>
+    <h1 class="sr-only">BlackSoul. Café Brewing Lab</h1>
+    <div id="home">
+      <div class="steam" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="stack">
+        <button class="paper tab lab" data-page="3"><span class="display">Coffee Lab (métodos)</span></button>
+        <button class="paper tab classics" data-page="1"><span class="display">Cafés clásicos (espresso bar)</span></button>
+        <button class="paper cover" aria-label="Abrir menú">
+          <img class="mark" src="assets/chemex.svg" alt="">
+          <span class="wordmark">BlackSoul.</span>
+          <span class="display tagline">Café Brewing Lab.</span>
+          <span class="open-label">Abrir menú <svg><use href="#arrow"/></svg></span>
+          <img class="drawings" src="assets/metodos.svg" alt="">
+        </button>
+      </div>
+      <div class="foot">
+        <button class="quiz"><svg><use href="#cup"/></svg>Encuentra tu café<svg><use href="#arrow"/></svg></button>
+        <div class="switches">
+          <button id="light" aria-label="Cambiar iluminación"><svg><use href="#moon"/></svg></button>
+        </div>
+      </div>
+      <noscript>Activa JavaScript para desplegar la carta.</noscript>
+    </div>
+    <div id="reader" hidden inert>
+      <div class="page-switch">
+        <button class="prev" aria-label="Panel anterior"><svg><use href="#arrow"/></svg></button>
+        <label>
+          <span class="sr-only">Ir a la categoría</span>
+          <select id="page"></select>
+          <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+        </label>
+        <button class="next" aria-label="Panel siguiente"><svg><use href="#arrow"/></svg></button>
+      </div>
+      <p class="directions">Elige un producto para ver su ficha</p>
+      <div class="spread"></div>
+      <div class="end-controls">
+        <button class="flip"><svg><use href="#turn"/></svg><span>Métodos y jugos</span></button>
+        <button class="next">Siguiente <svg><use href="#arrow"/></svg></button>
+      </div>
+      <span class="sr-only status" role="status"></span>
+    </div>
+  </main>
+  <dialog id="history" aria-labelledby="story-heading" class="paper">
+    <button class="dismiss" aria-label="Cerrar"><svg><use href="#cross"/></svg></button>
+    <article class="story">
+      <img src="assets/chemex.svg" class="emblem" alt="">
+      <h2 id="story-heading" class="display">Nuestro café</h2>
+      <p>Desde septiembre de 2022, nuestra barra en Cochabamba reúne a quienes cultivan, tuestan y disfrutan el café boliviano.</p>
+      <p>Cada café que servimos comienza mucho antes de llegar a nuestra barra.</p>
+      <p>Conocemos y seguimos el trabajo de cada productor y tostador. En cada origen seleccionamos lotes excepcionales en fincas y subastas.</p>
+      <p>Trabajamos con lotes pequeños, procesos especiales y una trazabilidad que nos permite conocer cada historia, desde la finca hasta el tostador.</p>
+      <p><strong>A quienes cultivan, seleccionan y tuestan cada café, nuestro reconocimiento y gratitud.</strong></p>
+      <p>Detrás de cada taza hay personas, familias y dedicación.</p>
+      <div class="gallery">
+        <a target="_blank" rel="noopener noreferrer"><img alt="" loading="lazy"></a>
+        <div class="gallery-controls">
+          <button aria-label="Foto anterior"><svg><use href="#arrow"/></svg></button>
+          <span aria-live="polite"></span>
+          <button aria-label="Foto siguiente"><svg><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+      <div class="networks">
+        <a href="https://www.instagram.com/blacksoulcafeteria/" target="_blank" rel="noopener noreferrer"><svg><use href="#ig"/></svg>blacksoulcafeteria</a>
+        <a href="https://www.tiktok.com/@blacksoulcafe" target="_blank" rel="noopener noreferrer"><svg><use href="#tt"/></svg>blacksoulcafe</a>
+        <span><svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-label="Facebook"><path d="M14 22v-9h3l.55-3.6H14V7.2c0-1.1.35-1.85 1.85-1.85H18V2.2A25 25 0 0 0 15.2 2C11.8 2 10 4 10 7v2.4H7V13h3v9z"/></svg>BlackSoul Café</span>
+      </div>
+    </article>
+  </dialog>
+  <dialog id="locations" class="paper info" aria-labelledby="places">
+    <h2 class="display" id="places">Visítanos</h2>
+    <p class="eyebrow">Cochabamba · Bolivia</p>
+    <section>
+      <h3>Quijarro</h3>
+      <p>Calle Antonio Quijarro 1746, entre la Av. América y el parque Fidel Ance.</p>
+      <p>Martes a domingo<br>08:30–13:00 · 15:00–22:00</p>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=BlackSoul+Caf%C3%A9+Quijarro+1746+Cochabamba+Bolivia" target="_blank" rel="noopener noreferrer"><svg><use href="#pin"/></svg>Ver en Google Maps ↗</a>
+    </section>
+    <section>
+      <h3>San Pedro</h3>
+      <p>Av. Heroínas 1468, entre José Pol y el parque de la Torre.</p>
+      <p>Domingo a viernes<br>08:00–13:00 · 16:00–21:30</p>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=BlackSoul+Caf%C3%A9+Hero%C3%ADnas+1468+Cochabamba+Bolivia" target="_blank" rel="noopener noreferrer"><svg><use href="#pin"/></svg>Ver en Google Maps ↗</a>
+    </section>
+    <small>Horarios de referencia. Revisa <a href="https://www.instagram.com/blacksoulcafeteria/" target="_blank" rel="noopener noreferrer">Instagram</a> antes de ir, especialmente en feriados.</small>
+  </dialog>
+  <dialog id="finder" class="paper info" aria-labelledby="search-heading">
+    <h2 class="display" id="search-heading">Buscar en la carta</h2>
+    <input autofocus type="search" aria-label="Buscar producto o ingrediente" placeholder="Café, matcha, croissant…" autocomplete="off">
+    <div class="count" role="status"></div>
+    <div class="matches"></div>
+  </dialog>
+  <dialog id="choice" class="paper info" aria-labelledby="question">
+    <div class="eyebrow"></div>
+    <h2 class="display" id="question" tabindex="-1"></h2>
+    <div class="options"></div>
+    <button class="return">← Volver</button>
+  </dialog>
+  <dialog id="detail" class="paper info" aria-labelledby="product">
+    <div class="product-image"></div>
+    <div class="eyebrow"></div>
+    <h2 class="display" id="product"></h2>
+    <p class="profile"></p>
+    <p class="summary"></p>
+    <div class="detail-actions">
+      <button class="previous-product" aria-label="Anterior"><svg><use href="#arrow"/></svg></button>
+      <span></span>
+      <button class="next-product" aria-label="Siguiente"><svg><use href="#arrow"/></svg></button>
+    </div>
+    <button class="retry" hidden>Volver a elegir</button>
+  </dialog>
+</body>
+</html>

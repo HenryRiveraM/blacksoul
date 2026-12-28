@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 75" fill="none" stroke="#f9efde" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+  <!-- Sifón -->
+  <path d="M22 4h22v5H22zM23 9v21q2 4 5 4h10q4 0 5-4V9m-14 0v10h8V9M26 34h13v5H26zM8 70V39q0-3 4-3h14M11 71V41q0-2 3-2h12M6 46h7v23H6z"/>
+  <path d="M28 39c-21 15-3 28 6 26 16 0 18-17 4-26m-7 0v19h3V39M24 69v-3h18v3M3 70h43v3H3zM20 53q0 6 6 8"/>
+  <!-- V60 -->
+  <path d="M71 31q9-5 18-2t11 0l-9 17H80zm1 2h26M95 37h-9m7 4h-8M73 34q-12 0-6 6 2 2 9 2M68 46h32v3H68zm8 3L69 66q-2 6 5 6h22q5 0 4-5l-7-18m-18 5h7m-9 4h6m-8 4h6m18-9q17 0 5 14m-4-11q9 0 3 8"/>
+  <!-- Chemex -->
+  <path d="M129 24q8-4 17-2t13 0l-10 20 11 23q3 7-5 7h-22q-7 0-5-7l11-23zM131 26h26m-22 9h18M143 26l1 16m-6 1-4 7h20l-5-7zm7 1-3 13m3-13 2 13M135 69h15"/>
+  <!-- Prensa francesa -->
+  <path d="M191 19h32v49h-32zM188 19q18-7 37-3v3zm16-5v-3h6v3M201 11V9h11v2zM193 20v45h27V20m-14 0v42m-12 0h26m3-39q28 2 15 26-4 7-15 8m0-31q18 2 14 17-2 9-14 11M191 68l-2 4h36l-2-4m-26-48v37"/>
+  <!-- AeroPress -->
+  <path d="M266 4h25v2h-25zM269 6v10m19-10v10m-20 0h21v29h-21zm0 10h21m-21 10h21m-12-16h3m-3 3h3m-3 7h3m-3 10h3M263 45h31v3h-31zm3 3v22q12 4 25 0V48m0 5h9q4 0 4 4v8q0 3-4 3h-9m0-12h10v9h-10m-21-14v16"/>
+</svg>
