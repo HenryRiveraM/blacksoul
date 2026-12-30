@@ -33,12 +33,13 @@ function gallery(node) {
     position = (position + delta + galleryPhotos.length) % galleryPhotos.length
     const [file, title, post] = galleryPhotos[position]
     photo.src = 'assets/instagram/' + file + '.jpg'
-    photo.alt = title + ' · Ver en Instagram'
-    caption.textContent = title
+    photo.alt = t(title) + ' · ' + t('Ver en Instagram')
+    caption.textContent = t(title)
     node.querySelector('a').href = 'https://www.instagram.com/blacksoulcafeteria/' + post + '/'
   }
   prev.onclick = () => move(-1)
   next.onclick = () => move(1)
+  document.addEventListener('language', () => move(0))
   move(0)
 }
 gallery(dialog.querySelector('.gallery'))
@@ -73,11 +74,11 @@ function showProduct(item, group, suggested = false) {
   const category = item.titulo.split(' (')[0]
   const gallery = detail.querySelector('.product-image')
   gallery.replaceChildren(illustration(item))
-  detail.querySelector('.eyebrow').textContent = (suggested ? 'Tu café ideal' : category) + ' · Bs ' + item.precio
-  $('#product').textContent = item.key
-  $('.profile').textContent = item.method?.[0] || ''
-  $('.summary').textContent = item.method?.[1] || item.description || ''
-  $('.detail-actions span').textContent = item.method ? 'El perfil varía según el grano' : 'Imagen ilustrativa'
+  detail.querySelector('.eyebrow').textContent = t(suggested ? 'Tu café ideal' : category) + ' · Bs ' + item.precio
+  $('#product').textContent = t(item.key)
+  $('.profile').textContent = t(item.method?.[0] || '')
+  $('.summary').textContent = t(item.method?.[1] || item.description || '')
+  $('.detail-actions span').textContent = t(item.method ? 'El perfil varía según el grano' : 'Imagen ilustrativa')
   $('.retry').hidden = !suggested
   $('.previous-product').hidden = $('.next-product').hidden = suggested || list.length < 2
   $('.previous-product').onclick = () => showProduct(list[(index - 1 + list.length) % list.length], list)
@@ -96,14 +97,14 @@ const normalize = text => text.toLowerCase().normalize('NFD').replace(/[\u0300-\
 function search() {
   const words = normalize(query.value).trim().split(/\s+/)
   const matches = products.filter(p => {
-    const haystack = normalize([p.titulo, p.key, p.description, p.method].join(' '))
+    const haystack = normalize([...[p.titulo, p.key, p.description, ...(p.method || [])].flatMap(v => [v, translations.get(v)])].join(' '))
     return words.every(word => haystack.includes(word))
   })
-  $('.count').textContent = matches.length ? matches.length === 1 ? '1 resultado' : matches.length + ' resultados' : 'No hay coincidencias. Prueba con otro nombre.'
+  $('.count').textContent = matches.length ? matches.length === 1 ? t('1 resultado') : matches.length + ' ' + t('resultados') : t('No hay coincidencias. Prueba con otro nombre.')
   $('.matches').replaceChildren(...matches.map(p => {
     const row = element('button', 'match')
-    const title = element('span', '', p.key)
-    title.append(element('small', '', p.titulo.split(' (')[0]))
+    const title = element('span', '', t(p.key))
+    title.append(element('small', '', t(p.titulo.split(' (')[0])))
     row.append(illustration(p), title, element('span', '', 'Bs ' + p.precio))
     row.onclick = () => showProduct(p, matches)
     return row
@@ -131,11 +132,11 @@ let answers = []
 function ask() {
   const i = answers.length
   const [title, ...options] = questions[i]
-  choice.querySelector('.eyebrow').textContent = 'Tu café ideal · ' + (i + 1) + ' / 3'
-  $('#question').textContent = title
+  choice.querySelector('.eyebrow').textContent = t('Tu café ideal') + ' · ' + (i + 1) + ' / 3'
+  $('#question').textContent = t(title)
   $('.return').hidden = !i
   $('.options').replaceChildren(...options.map((option, index) => {
-    const button = element('button','option',option)
+    const button = element('button','option',t(option))
     button.onclick = () => {
       answers.push(index)
       if (answers.length < 3) return ask()
@@ -159,7 +160,7 @@ let automatic = true
 function lighting(night) {
   document.body.classList.toggle('night', night)
   light.querySelector('use').setAttribute('href', night ? '#sun' : '#moon')
-  light.title = night ? 'Cambiar a día' : 'Cambiar a noche'
+  light.title = t(night ? 'Cambiar a día' : 'Cambiar a noche')
   light.setAttribute('aria-label', light.title)
 }
 function updateLight() {

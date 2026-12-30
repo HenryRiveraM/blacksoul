@@ -65,6 +65,7 @@ const names = [...carta.map(item => item.titulo), 'Nuestro café']
 names.forEach((name, index) => selector.add(new Option(name, index)))
 
 function finishFold() {
+  resetPaper()
   home.hidden = document.body.classList.contains('reading')
   reader.hidden = !home.hidden
   home.classList.remove('folding')
@@ -114,10 +115,11 @@ function fold(closing) {
       { opacity: 0, offset: .38 }, { opacity: 0 }
     ], duration, closing)
   }
-  animate($('.cover'), [
+  const turn = animate(bendPaper(), [
     { transform: 'perspective(1800px) rotateY(0deg)' },
     { transform: 'perspective(1800px) rotateY(-100deg)' }
   ], duration, closing)
+  followTurn(turn)
   if (compact.matches) {
     animate(spread, [
       { transform: 'perspective(1600px) rotateY(42deg)', opacity: 0 },
@@ -148,8 +150,8 @@ function render() {
   const start = back ? 3 : 0
   spread.replaceChildren(...(compact.matches ? [panels[page]] : panels.slice(start, start + 3)))
   selector.value = page
-  $$('.flip span').forEach(label => label.textContent = back ? 'Cafés y pastelería' : 'Métodos y jugos')
-  $('.status').textContent = compact.matches ? names[page] : names.slice(start, start + 3).join(', ')
+  $$('.flip span').forEach(label => label.textContent = t(back ? 'Cafés y pastelería' : 'Métodos y jugos'))
+  $('.status').textContent = compact.matches ? t(names[page]) : names.slice(start, start + 3).map(t).join(', ')
 }
 
 function toggleMenu(open, source) {

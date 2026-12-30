@@ -38,3 +38,11 @@ Las siete imágenes de «Nuestro café» provienen del [perfil de BlackSoul](htt
 Las fichas usan ilustraciones y 48 imágenes generadas, algunas compartidas entre variantes. Los índices 0–47 de `productos.js` corresponden a los tres mosaicos de 16 imágenes en `assets/carta-*.webp`. Si cambias nombres en la carta, actualiza las claves de las fichas y las recomendaciones en `cafe.js`. Las descripciones de las preparaciones y los perfiles de sabor son orientativos. Confirma las recetas con el equipo antes de publicar.
 
 Las direcciones se tomaron de la biografía del perfil. Los horarios son referencias externas de [Quijarro](https://mapcarta.com/es/N13261676803) y [San Pedro](https://mapcarta.com/N13752918860). Confírmalos con cada sucursal antes de publicar.
+
+## Idiomas, mapa y portada
+
+El selector EN/ES conserva la preferencia en el navegador. Las traducciones de los productos en idioma.js usan como clave el nombre de la carta en español. Al agregar un producto, completa también su entrada en inglés. La búsqueda admite ambos idiomas.
+
+El mapa de origen usa límites departamentales simplificados de [Natural Earth](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/) en bolivia.js. Los puntos indican localidades y la línea ilustra la relación entre origen y cafetería. Chulumani corresponde al Catuaí Honey de María Nieves Quispe documentado en la [visita a El Guadal](https://www.instagram.com/blacksoulcafeteria/p/Db3wEP1iWUE/) y la [colección 2026](https://www.instagram.com/blacksoulcafeteria/p/DhRF2Zakq4L/). La disponibilidad de los lotes cambia.
+
+papel.js simula una portada flexible con 16 franjas y retorno elástico. La opción de reducir movimiento del sistema desactiva el efecto.

@@ -11,8 +11,12 @@
   <link rel="stylesheet" href="cafe.css">
   <script defer src="menu.js"></script>
   <script defer src="productos.js"></script>
+  <script defer src="idioma.js"></script>
   <script defer src="app.js"></script>
   <script defer src="cafe.js"></script>
+  <script defer src="bolivia.js"></script>
+  <script defer src="origen.js"></script>
+  <script defer src="papel.js"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -39,6 +43,7 @@
       <button class="nav-menu">Menú</button>
       <button class="about"><span>Nuestro café</span></button>
       <button class="visit" aria-label="Visítanos"><svg aria-hidden="true"><use href="#pin"/></svg><span>Visítanos</span></button>
+      <button class="language"></button>
       <button class="find" aria-label="Buscar en la carta"><svg><use href="#search"/></svg></button>
       <div class="social">
         <a href="https://www.instagram.com/blacksoulcafeteria/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de BlackSoul"><svg><use href="#ig"/></svg></a>
@@ -46,6 +51,7 @@
       </div>
     </nav>
     <nav class="reader-nav" aria-label="Controles de la carta" hidden>
+      <button class="language"></button>
       <button class="find" aria-label="Buscar en la carta"><svg><use href="#search"/></svg></button>
       <button class="quiz" aria-label="Encuentra tu café"><svg><use href="#cup"/></svg><span>Tu café ideal</span></button>
       <button class="flip"><svg><use href="#turn"/></svg><span>Métodos y jugos</span></button>
@@ -69,6 +75,7 @@
         </button>
       </div>
       <div class="foot">
+        <button class="origin" aria-label="Origen del café"><svg><use href="#pin"/></svg><span>Origen del café</span></button>
         <button class="quiz"><svg><use href="#cup"/></svg>Encuentra tu café<svg><use href="#arrow"/></svg></button>
         <div class="switches">
           <button id="light" aria-label="Cambiar iluminación"><svg><use href="#moon"/></svg></button>
@@ -114,6 +121,7 @@
           <button aria-label="Foto siguiente"><svg><use href="#arrow"/></svg></button>
         </div>
       </div>
+      <button class="origin"><svg><use href="#pin"/></svg>Origen del café</button>
       <div class="networks">
         <a href="https://www.instagram.com/blacksoulcafeteria/" target="_blank" rel="noopener noreferrer"><svg><use href="#ig"/></svg>blacksoulcafeteria</a>
         <a href="https://www.tiktok.com/@blacksoulcafe" target="_blank" rel="noopener noreferrer"><svg><use href="#tt"/></svg>blacksoulcafe</a>
@@ -162,6 +170,19 @@
       <button class="next-product" aria-label="Siguiente"><svg><use href="#arrow"/></svg></button>
     </div>
     <button class="retry" hidden>Volver a elegir</button>
+  </dialog>
+  <dialog id="atlas" class="paper info" aria-labelledby="map-title">
+    <h2 class="display" id="map-title">Origen del café</h2>
+    <div class="atlas-body">
+      <div class="map">
+        <svg viewBox="0 0 375 420" aria-hidden="true">
+          <g></g><path d="M67 210 Q91 185 108 248" fill="none" stroke="#efbe80" stroke-width="2" stroke-dasharray="5 5"/>
+        </svg>
+        <button class="town farm">Chulumani</button>
+        <button class="town bar">Cochabamba</button>
+      </div>
+      <div class="place" aria-live="polite"></div>
+    </div>
   </dialog>
 </body>
 </html>
